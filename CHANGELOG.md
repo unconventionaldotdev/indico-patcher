@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.6.3 (unreleased)
+
+- Fixed patched fields, `Meta` options and hooks of Marshmallow schemas not taking effect.
+
 ## v0.6.2
 
 - Required release tags to be signed.

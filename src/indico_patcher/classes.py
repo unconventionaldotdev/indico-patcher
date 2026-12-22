@@ -6,6 +6,9 @@ from collections.abc import Callable
 from typing import Any
 from typing import cast
 
+from marshmallow.schema import SchemaMeta
+
+from .schemas import patch_schema
 from .types import ClassWrapper
 from .types import PatchedClass
 from .util import get_members
@@ -53,10 +56,12 @@ def patch_class(orig_class: type) -> ClassWrapper:
         # Keep a reference to the patch class
         cls.__patches__.append(patch_class)
         # Inject members of the patch class into the original class
-        for member_name, member in get_members(patch_class).items():
-            if member_name in SKIPPED_MEMBERS:
-                continue
-            patch_member(cls, member_name, member)
+        members = {name: member for name, member in get_members(patch_class).items() if name not in SKIPPED_MEMBERS}
+        if isinstance(cls, SchemaMeta):
+            patch_schema(cls, members)
+        else:
+            for member_name, member in members.items():
+                patch_member(cls, member_name, member)
         return patch_class
 
     return wrapper

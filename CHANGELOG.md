@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.7.0 (unreleased)
+
+- Upgraded the locked Indico to v3.3.15 to fix vulnerable development dependencies.
+
 ## v0.6.3
 
 - Fixed patched fields, `Meta` options and hooks of Marshmallow schemas not taking effect.
